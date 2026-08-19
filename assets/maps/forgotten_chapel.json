@@ -1,0 +1,119 @@
+{
+    "schemaVersion": "1",
+
+    "id": "forgotten_chapel",
+    "displayName": "Forgotten Chapel",
+
+    "World": {
+        "tileSize": 32,
+        "widthTiles": 80,
+        "heightTiles": 24,
+        
+        "gravity": 1800.0,
+
+        "bounds": {
+            "left": 0,
+            "riight": 2560,
+            "top": 0,
+            "bottom": 768
+        }
+    },
+
+    "camera": {
+        "mode": "follow_player",
+
+        "deadZone": {
+            "width": 240,
+            "height": 120
+        },
+
+        "clampToWorld": true
+    },
+
+    "SpawnPoints": [
+        {
+            "id": "initial_spawn",
+            "position": {
+                "x": 100,
+                "y": 600,
+                "facing": "right"
+            }
+        },
+
+        {
+            "id": "village_return",
+            "position": {
+                "x": 2000,
+                "y": 600,
+                "facing": "left"
+            }
+        }
+    ],
+
+    "layers": [
+        {
+            "id": "background",
+            "type": "tile",
+            "collision": false,
+            "tiles": []
+        },
+
+        {
+            "id": "foreground",
+            "type": "tile",
+            "collision": false,
+            "tiles": []
+        },
+
+        {
+            "id": "terrain",
+            "type": "tile",
+            "collision": true,
+            "tiles": []
+        }
+    ],
+
+    "entities": [],
+
+    "triggers": [],
+
+    "transitions": [
+        {
+        "id": "exit_to_village",
+
+        "bounds": {
+            "x": 2464,
+            "y": 480,
+            "width": 96,
+            "height": 288
+        },
+
+        "targetRegion": "bellwake_village",
+        "targetSpawn": "chapel_entrance",
+
+        "transition": {
+            "type": "area_reveal",
+            "showTitle": true
+        }
+        }
+    ],
+
+    "environment": {
+        "ambientLight": 0.22,
+
+        "background": "chapel_background",
+
+        "particles": [
+        "dust"
+        ]
+    },
+
+    "audio": {
+        "music": "chapel_ambient",
+        "ambience": [
+        "chapel_wind",
+        "distant_bell"
+        ]
+    }
+    
+}
